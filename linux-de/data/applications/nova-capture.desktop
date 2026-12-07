@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Capture
+Comment=Wayland Screenshot and Screen Recorder
+Exec=nova-capture
+Icon=applets-screenshooter
+Categories=Utility;

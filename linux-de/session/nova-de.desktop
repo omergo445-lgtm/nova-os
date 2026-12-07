@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=NOVA Desktop
+Comment=Zero-GTK Liquid Glass Wayland Desktop Environment
+Exec=/usr/bin/nova-session
+TryExec=/usr/bin/nova-session
+Type=Application
+DesktopNames=NOVA

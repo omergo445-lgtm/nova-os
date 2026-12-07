@@ -1,0 +1,17 @@
+{
+  "name": "nova-os-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NOVA OS — Next-generation Adaptive Liquid Glass Web OS (Phase 1) & Portable Design System",
+  "workspaces": [
+    "design-tokens",
+    "web-os"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=web-os run dev",
+    "build": "npm --workspace=web-os run build",
+    "preview": "npm --workspace=web-os run preview",
+    "typecheck": "npm --workspace=web-os run typecheck",
+    "test": "npm --workspace=web-os run test"
+  }
+}

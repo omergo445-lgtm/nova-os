@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <decoration>client</decoration>
+    <gap>6</gap>
+    <adaptiveSync>no</adaptiveSync>
+    <xwayland>yes</xwayland>
+  </core>
+
+  <theme>
+    <name>nova</name>
+    <cornerRadius>14</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <font place="ActiveWindow">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>bold</weight>
+    </font>
+  </theme>
+
+  <desktops number="4">
+    <names>
+      <name>Workspace 1</name>
+      <name>Workspace 2</name>
+      <name>Workspace 3</name>
+      <name>Workspace 4</name>
+    </names>
+    <popupTime>600</popupTime>
+  </desktops>
+
+  <snapping>
+    <range>20</range>
+    <overlay enabled="yes">
+      <delay inner="120" outer="120"/>
+    </overlay>
+    <topMaximize>yes</topMaximize>
+  </snapping>
+
+  <keyboard>
+    <default/>
+    <!-- Spotlight Launcher -->
+    <keybind key="W-space">
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ToggleSpotlight"/>
+    </keybind>
+    <keybind key="A-space">
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ToggleSpotlight"/>
+    </keybind>
+
+    <!-- Core App Launchers -->
+    <keybind key="W-e">
+      <action name="Execute" command="nova-files"/>
+    </keybind>
+    <keybind key="W-Return">
+      <action name="Execute" command="sh -c 'command -v ghostty >/dev/null && exec ghostty -e fish || command -v kitty >/dev/null && exec kitty || exec xterm'"/>
+    </keybind>
+    <keybind key="W-b">
+      <action name="Execute" command="sh -c 'command -v helium-browser >/dev/null && exec helium-browser || command -v helium >/dev/null && exec helium || xdg-open https://helium.computer'"/>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute" command="nova-settings"/>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="nova-capture"/>
+    </keybind>
+    <keybind key="W-S-s">
+      <action name="Execute" command="nova-capture"/>
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.LockScreen"/>
+    </keybind>
+
+    <!-- Hardware Volume & Brightness Keys with Shell OSD -->
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="sh -c 'wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ && dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ShowOsd string:volume'"/>
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ShowOsd string:volume'"/>
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ShowOsd string:volume'"/>
+    </keybind>
+    <keybind key="XF86MonBrightnessUp">
+      <action name="Execute" command="sh -c 'brightnessctl set +5% && dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ShowOsd string:brightness'"/>
+    </keybind>
+    <keybind key="XF86MonBrightnessDown">
+      <action name="Execute" command="sh -c 'brightnessctl set 5%- && dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.ShowOsd string:brightness'"/>
+    </keybind>
+
+    <!-- Window Snapping (Halves & Maximize) -->
+    <keybind key="W-Left"><action name="SnapToEdge" direction="left"/></keybind>
+    <keybind key="W-Right"><action name="SnapToEdge" direction="right"/></keybind>
+    <keybind key="W-Up"><action name="ToggleMaximize"/></keybind>
+    <keybind key="W-Down"><action name="Iconify"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+
+    <!-- Virtual Workspaces 1..4 synced with Top Panel Pill -->
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1"/>
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.SetWorkspace int32:1"/>
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2"/>
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.SetWorkspace int32:2"/>
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3"/>
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.SetWorkspace int32:3"/>
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4"/>
+      <action name="Execute" command="dbus-send --session --type=method_call --dest=org.nova.Shell /org/nova/Shell org.nova.Shell.SetWorkspace int32:4"/>
+    </keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1"/></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2"/></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3"/></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4"/></keybind>
+  </keyboard>
+</labwc_config>

@@ -1,0 +1,9 @@
+{
+  "id": "org.nova.caffeine-tile",
+  "name": "Caffeine Stay-Awake Tile",
+  "version": "1.0.0",
+  "slot": "controlcenter.tile",
+  "entry": "Main.qml",
+  "description": "Prevents screen idle & system sleep via systemd-inhibit",
+  "permissions": ["system.power"]
+}

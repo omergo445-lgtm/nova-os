@@ -1,0 +1,72 @@
+name: Build NOVA DE Arch Linux Repository
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'linux-de/**'
+      - '.github/workflows/build-arch-repo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  arch-cloud-build:
+    name: Compile & Publish Prebuilt Arch (.pkg.tar.zst) Repo
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+
+    steps:
+      - name: Initialize Arch Build Environment & Dependencies
+        run: |
+          pacman -Syu --noconfirm \
+            base-devel git cmake ninja sudo github-cli \
+            qt6-base qt6-declarative qt6-multimedia qt6-svg qt6-shadertools \
+            layer-shell-qt pam libarchive
+          useradd -m -G wheel builder
+          echo "%wheel ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+      - name: Checkout NOVA OS Repository
+        uses: actions/checkout@v4
+
+      - name: Build Precompiled Arch Package & Run Offscreen QtTests (makepkg)
+        run: |
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          su - builder -c "
+            export NOVA_SRC_DIR='$GITHUB_WORKSPACE/linux-de'
+            cd '$GITHUB_WORKSPACE/linux-de/packaging/arch'
+            makepkg --noconfirm --nodeps --check
+          "
+
+      - name: Index Pacman Repository Database (nova-os.db.tar.gz)
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/repo-out"
+          cp "$GITHUB_WORKSPACE/linux-de/packaging/arch/"*.pkg.tar.zst "$GITHUB_WORKSPACE/repo-out/"
+          cd "$GITHUB_WORKSPACE/repo-out"
+          repo-add nova-os.db.tar.gz ./*.pkg.tar.zst
+          # Replace symlinks with concrete copies so GitHub Releases HTTP URLs serve nova-os.db directly
+          rm -f nova-os.db nova-os.files
+          cp nova-os.db.tar.gz nova-os.db
+          cp nova-os.files.tar.gz nova-os.files
+          ls -lh "$GITHUB_WORKSPACE/repo-out"
+
+      - name: Upload Artifacts to GitHub Actions Run
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-de-arch-repo
+          path: repo-out/*
+
+      - name: Publish Custom Pacman Repo to GitHub Release (latest-repo)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if ! gh release view latest-repo >/dev/null 2>&1; then
+            gh release create latest-repo \
+              --title "NOVA DE Prebuilt Arch Linux Repository" \
+              --notes "Automated Cloud CI Arch Linux binary repository for NOVA DE. Install with scripts/install-nova-de.sh." \
+              --prerelease=false
+          fi
+          gh release upload latest-repo repo-out/* --clobber

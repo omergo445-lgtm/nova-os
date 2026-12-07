@@ -1,0 +1,9 @@
+{
+  "id": "org.nova.clock-widget",
+  "name": "Desktop Clock & Host Widget",
+  "version": "1.0.0",
+  "slot": "desktop.widget",
+  "entry": "Main.qml",
+  "description": "Minimal Liquid Glass clock and system card on the desktop",
+  "permissions": ["system.telemetry"]
+}

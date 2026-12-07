@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Files
+Comment=Fast Zero-GTK File Explorer
+Exec=nova-files %U
+Icon=system-file-manager
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;explorer;finder;

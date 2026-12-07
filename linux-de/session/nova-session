@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export XDG_CURRENT_DESKTOP=NOVA
+export XDG_SESSION_TYPE=wayland
+export XDG_SESSION_DESKTOP=nova-de
+export QT_QPA_PLATFORM=wayland
+export QT_QUICK_CONTROLS_STYLE=Basic
+export MOZ_ENABLE_WAYLAND=1
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+NOVA_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/nova-de"
+LABWC_CFG="$NOVA_CFG/labwc"
+mkdir -p "$NOVA_CFG" "$LABWC_CFG"
+
+# Seed labwc config on first run if user has not customized it
+if [ ! -f "$LABWC_CFG/rc.xml" ] && [ -f /usr/share/nova-de/labwc/rc.xml ]; then
+    cp /usr/share/nova-de/labwc/rc.xml "$LABWC_CFG/rc.xml"
+fi
+if [ ! -f "$LABWC_CFG/themerc" ] && [ -f /usr/share/nova-de/labwc/themerc ]; then
+    cp /usr/share/nova-de/labwc/themerc "$LABWC_CFG/themerc"
+fi
+
+# Seed Ghostty & fish NOVA Liquid Glass presets only if user has no existing config
+if [ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config" ] && [ -f /usr/share/nova-de/presets/ghostty-config ]; then
+    mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+    cp /usr/share/nova-de/presets/ghostty-config "${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/config"
+fi
+
+STARTUP_CMD="dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=NOVA; nova-shell & (command -v /usr/lib/polkit-kde-authentication-agent-1 >/dev/null && /usr/lib/polkit-kde-authentication-agent-1 &) || (command -v lxqt-policykit-agent >/dev/null && lxqt-policykit-agent &) || true; nova-welcome --check &"
+
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- labwc -C "$LABWC_CFG" -s "$STARTUP_CMD"
+else
+    exec labwc -C "$LABWC_CFG" -s "$STARTUP_CMD"
+fi

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Software
+Comment=Install Arch, AUR, Flatpak Apps and Extensions
+Exec=nova-store
+Icon=system-software-install
+Categories=System;PackageManager;
+Keywords=store;pacman;apps;helium;

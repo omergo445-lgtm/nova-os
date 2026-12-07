@@ -1,0 +1,15 @@
+{
+  "shortcuts": [
+    { "id": "nova-command", "keys": "Alt+Space / Ctrl+K", "description": "Open Nova Command (Super-Spotlight & Actions)" },
+    { "id": "clipboard-history", "keys": "Alt+V", "description": "Open Searchable Clipboard History" },
+    { "id": "mission-control", "keys": "F3 / Alt+ArrowUp", "description": "Toggle Mission Control & Spaces Exposé" },
+    { "id": "space-prev", "keys": "Ctrl+Alt+ArrowLeft", "description": "Switch to Previous Workspace" },
+    { "id": "space-next", "keys": "Ctrl+Alt+ArrowRight", "description": "Switch to Next Workspace" },
+    { "id": "stage-rail", "keys": "Alt+S", "description": "Toggle Collapsible Stage Rail" },
+    { "id": "drop-shelf", "keys": "Alt+D", "description": "Toggle Nova Drop Shelf" },
+    { "id": "snap-left", "keys": "Alt+ArrowLeft", "description": "Snap Focused Window to Left Half" },
+    { "id": "snap-right", "keys": "Alt+ArrowRight", "description": "Snap Focused Window to Right Half" },
+    { "id": "snap-maximize", "keys": "Alt+Enter", "description": "Maximize or Restore Focused Window" },
+    { "id": "lock-screen", "keys": "Alt+L", "description": "Lock NOVA OS Session" }
+  ]
+}

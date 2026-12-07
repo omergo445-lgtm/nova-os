@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Photos
+Comment=Hardware-Accelerated Image Viewer
+Exec=nova-photos %F
+Icon=multimedia-photo-viewer
+Categories=Graphics;Viewer;

@@ -1,0 +1,59 @@
+# Maintainer: NOVA OS Team
+pkgname=nova-de
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Zero-GTK Native Liquid Glass Wayland Desktop Environment & Apps (C++20 + QtQuick 6)"
+arch=('x86_64')
+url="https://github.com/omergo445-lgtm/nova-os"
+license=('MIT')
+depends=(
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-multimedia'
+  'qt6-svg'
+  'layer-shell-qt'
+  'labwc'
+  'pam'
+  'libarchive'
+  'fish'
+  'grim'
+  'slurp'
+  'wf-recorder'
+  'wl-clipboard'
+  'wtype'
+  'brightnessctl'
+  'udisks2'
+  'upower'
+  'networkmanager'
+  'bluez-utils'
+  'polkit'
+  'papirus-icon-theme'
+  'sound-theme-freedesktop'
+  'ttf-inter'
+  'ttf-jetbrains-mono'
+)
+optdepends=(
+  'ghostty: Default GPU terminal pre-themed in NOVA Liquid Glass'
+  'zed: Pure Rust GPU code editor'
+  'polkit-kde-agent: Graphical Polkit authentication agent'
+  'flatpak: Flatpak software installation in Nova Store'
+)
+makedepends=('cmake' 'ninja' 'qt6-shadertools')
+source=()
+
+build() {
+  local src_dir="${NOVA_SRC_DIR:-$startdir/../..}"
+  cmake -S "$src_dir" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build"
+}
+
+check() {
+  QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+    ctest --test-dir "$srcdir/build" --output-on-failure
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

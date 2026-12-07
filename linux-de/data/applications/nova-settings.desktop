@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Settings
+Comment=NOVA Desktop System Settings
+Exec=nova-settings
+Icon=preferences-system
+Categories=Settings;System;
+Keywords=wifi;bluetooth;audio;wallpaper;theme;

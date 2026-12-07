@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Welcome
+Comment=First-Boot and Upgrade Setup Assistant
+Exec=nova-welcome
+Icon=preferences-desktop
+Categories=Settings;

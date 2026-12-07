@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Extension Studio
+Comment=Build and Hot-Reload NOVA Desktop Extensions
+Exec=nova-ext-studio
+Icon=applications-development
+Categories=Development;IDE;
+Keywords=extensions;qml;ide;plugins;

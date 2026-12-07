@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Player
+Comment=Lightweight MPRIS2 Audio and Video Player
+Exec=nova-player %F
+Icon=multimedia-video-player
+Categories=AudioVideo;Player;

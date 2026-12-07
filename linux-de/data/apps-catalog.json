@@ -1,0 +1,74 @@
+{
+  "apps": [
+    {
+      "id": "helium",
+      "name": "Helium Browser",
+      "description": "Fast, zero-telemetry Chromium browser with built-in uBlock Origin (imputnet/helium-linux)",
+      "package": "helium-browser-bin",
+      "checkBin": "helium-browser|helium",
+      "icon": "web-browser",
+      "source": "aur",
+      "defaultSelected": true
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty GPU Terminal",
+      "description": "Native hardware-accelerated terminal emulator pre-themed in NOVA Liquid Glass",
+      "package": "ghostty",
+      "checkBin": "ghostty",
+      "icon": "utilities-terminal",
+      "source": "pacman",
+      "defaultSelected": true
+    },
+    {
+      "id": "fish",
+      "name": "fish Shell + fastfetch",
+      "description": "Smart friendly interactive shell with autosuggestions and system fetch",
+      "package": "fish fastfetch",
+      "checkBin": "fish",
+      "icon": "utilities-terminal",
+      "source": "pacman",
+      "defaultSelected": true
+    },
+    {
+      "id": "zed",
+      "name": "Zed Code Editor",
+      "description": "High-speed pure Rust GPU code editor (zero GTK, native Wayland)",
+      "package": "zed",
+      "checkBin": "zeditor|zed",
+      "icon": "accessories-text-editor",
+      "source": "pacman",
+      "defaultSelected": true
+    },
+    {
+      "id": "btop",
+      "name": "btop++ System Monitor",
+      "description": "Lightweight C++ resource monitor for CPU, memory, disks, and processes",
+      "package": "btop",
+      "checkBin": "btop",
+      "icon": "utilities-system-monitor",
+      "source": "pacman",
+      "defaultSelected": false
+    },
+    {
+      "id": "mpv",
+      "name": "mpv Media Player",
+      "description": "Minimal hardware-decoded video player",
+      "package": "mpv",
+      "checkBin": "mpv",
+      "icon": "multimedia-video-player",
+      "source": "pacman",
+      "defaultSelected": false
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian Notes",
+      "description": "Local Markdown knowledge base",
+      "package": "obsidian",
+      "checkBin": "obsidian",
+      "icon": "accessories-notes",
+      "source": "pacman",
+      "defaultSelected": false
+    }
+  ]
+}

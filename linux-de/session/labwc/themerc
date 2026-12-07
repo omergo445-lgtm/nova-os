@@ -1,0 +1,13 @@
+border.width: 1
+window.active.border.color: #3b4252
+window.inactive.border.color: #232731
+window.active.title.bg.color: #181a20
+window.inactive.title.bg.color: #14161b
+window.active.label.text.color: #f5f7fa
+window.inactive.label.text.color: #8b93a5
+window.titlebar.padding.height: 6
+window.button.width: 22
+window.button.height: 22
+osd.bg.color: #181a20
+osd.border.color: #4c9aff
+osd.label.text.color: #f5f7fa

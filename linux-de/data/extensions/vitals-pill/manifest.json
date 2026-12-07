@@ -1,0 +1,9 @@
+{
+  "id": "org.nova.vitals-pill",
+  "name": "Live CPU & RAM Pill",
+  "version": "1.0.0",
+  "slot": "topbar.pill",
+  "entry": "Main.qml",
+  "description": "Displays real-time /proc CPU load and memory usage in the Top Panel",
+  "permissions": ["system.telemetry"]
+}

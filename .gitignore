@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.DS_Store
+build/
+linux-de/build/
+linux-de/packaging/arch/pkg/
+linux-de/packaging/arch/src/
+*.pkg.tar.zst
+repo-out/
