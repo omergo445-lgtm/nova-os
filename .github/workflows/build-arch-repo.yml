@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/repo-out"
           cp "$GITHUB_WORKSPACE/linux-de/packaging/arch/"*.pkg.tar.zst "$GITHUB_WORKSPACE/repo-out/"
+          rm -f "$GITHUB_WORKSPACE/repo-out/"*-debug-*.pkg.tar.zst
           cd "$GITHUB_WORKSPACE/repo-out"
           repo-add nova-os.db.tar.gz ./*.pkg.tar.zst
           # Replace symlinks with concrete copies so GitHub Releases HTTP URLs serve nova-os.db directly
@@ -62,11 +63,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           cd "$GITHUB_WORKSPACE"
-          if ! gh release view latest-repo >/dev/null 2>&1; then
+          if ! gh release view latest-repo --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release create latest-repo \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
               --title "NOVA DE Prebuilt Arch Linux Repository" \
               --notes "Automated Cloud CI Arch Linux binary repository for NOVA DE. Install with scripts/install-nova-de.sh." \
               --prerelease=false
           fi
-          gh release upload latest-repo repo-out/* --clobber
+          gh release upload latest-repo repo-out/* --repo "${{ github.repository }}" --clobber

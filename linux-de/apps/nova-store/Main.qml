@@ -18,6 +18,29 @@ Window {
 
     property string tab: "featured" // featured | pacman | flatpak | extensions
 
+    Component.onCompleted: {
+        var args = Qt.application.arguments
+        var pendingQuery = ""
+        for (var i = 1; i < args.length; i++) {
+            if (args[i] === "--tab" && i + 1 < args.length) {
+                var t = args[i + 1]
+                if (t === "featured" || t === "pacman" || t === "flatpak" || t === "extensions")
+                    win.tab = t
+                i++
+            } else if (args[i] === "--search" && i + 1 < args.length) {
+                pendingQuery = args[i + 1]
+                i++
+            }
+        }
+        if (pendingQuery !== "") {
+            if (win.tab !== "pacman" && win.tab !== "flatpak")
+                win.tab = "pacman"
+            searchBox.text = pendingQuery
+            if (win.tab === "pacman") store.searchPacman(pendingQuery)
+            else store.searchFlatpak(pendingQuery)
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -47,7 +70,7 @@ Window {
                 TextField {
                     id: searchBox
                     visible: win.tab === "pacman" || win.tab === "flatpak"
-                    implicitWidth: 240; implicitHeight: 32
+                    implicitWidth: 220; implicitHeight: 32
                     placeholderText: win.tab === "pacman" ? "Search official Arch repos…" : "Search Flathub…"
                     placeholderTextColor: NovaTheme.inkMuted
                     color: NovaTheme.ink; leftPadding: 10
@@ -55,6 +78,14 @@ Window {
                     onAccepted: {
                         if (win.tab === "pacman") store.searchPacman(text)
                         else store.searchFlatpak(text)
+                    }
+                }
+                NovaButton {
+                    visible: win.tab === "pacman" || win.tab === "flatpak"
+                    text: "Search"
+                    onClicked: {
+                        if (win.tab === "pacman") store.searchPacman(searchBox.text)
+                        else store.searchFlatpak(searchBox.text)
                     }
                 }
             }
