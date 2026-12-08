@@ -392,6 +392,7 @@ Window {
 
             // Right-Side Details, Permissions & SHA-256 Checksum Inspector
             GlassSurface {
+                id: detailsPanel
                 visible: win.showDetails && leftPane.selectedPath !== ""
                 Layout.preferredWidth: 250
                 Layout.fillHeight: true
@@ -402,23 +403,23 @@ Window {
 
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 12; spacing: 8
-                    Text { text: parent.info.name || ""; color: NovaTheme.ink; font.pixelSize: 14; font.weight: Font.Bold; wrapMode: Text.WrapAnywhere; Layout.fillWidth: true }
-                    Text { text: "Type: " + (parent.info.mime || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
-                    Text { text: "Size: " + (parent.info.sizeText || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
-                    Text { text: "Permissions: " + (parent.info.permissions || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
-                    Text { text: "Modified: " + (parent.info.modified || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
+                    Text { text: detailsPanel.info.name || ""; color: NovaTheme.ink; font.pixelSize: 14; font.weight: Font.Bold; wrapMode: Text.WrapAnywhere; Layout.fillWidth: true }
+                    Text { text: "Type: " + (detailsPanel.info.mime || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
+                    Text { text: "Size: " + (detailsPanel.info.sizeText || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
+                    Text { text: "Permissions: " + (detailsPanel.info.permissions || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
+                    Text { text: "Modified: " + (detailsPanel.info.modified || ""); color: NovaTheme.inkMuted; font.pixelSize: 12 }
 
                     RowLayout {
-                        visible: !(parent.parent.info.isDir || false)
+                        visible: !(detailsPanel.info.isDir || false)
                         Text { text: "Executable"; color: NovaTheme.ink; font.pixelSize: 12 }
                         NovaSwitch {
-                            checked: parent.parent.parent.info.executable || false
+                            checked: detailsPanel.info.executable || false
                             onToggled: engine.setExecutable(leftPane.selectedPath, checked)
                         }
                     }
 
                     NovaButton {
-                        visible: !(parent.info.isDir || false)
+                        visible: !(detailsPanel.info.isDir || false)
                         Layout.fillWidth: true
                         text: "Compute SHA-256"
                         onClicked: win.sha256Cache = engine.computeSha256(leftPane.selectedPath)

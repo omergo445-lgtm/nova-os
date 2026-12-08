@@ -1,7 +1,7 @@
 # Maintainer: NOVA OS Team
 pkgname=nova-de
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Zero-GTK Native Liquid Glass Wayland Desktop Environment & Apps (C++20 + QtQuick 6)"
 arch=('x86_64')
 url="https://github.com/omergo445-lgtm/nova-os"

@@ -6,6 +6,7 @@ export XDG_SESSION_TYPE=wayland
 export XDG_SESSION_DESKTOP=nova-de
 export QT_QPA_PLATFORM=wayland
 export QT_QUICK_CONTROLS_STYLE=Basic
+export QSG_RHI_BACKEND=opengl
 export MOZ_ENABLE_WAYLAND=1
 export ELECTRON_OZONE_PLATFORM_HINT=wayland
 

@@ -260,6 +260,7 @@ Window {
 
     // NOVA System Menu Popup Window
     Window {
+        id: menuWin
         visible: bar.novaMenuOpen
         width: 230; height: 268
         color: "transparent"
@@ -267,7 +268,7 @@ Window {
         x: 10; y: 32
 
         LayerSurface {
-            window: parent
+            window: menuWin
             layer: "overlay"
             anchors: ["top", "left"]
             marginTop: 32; marginLeft: 10
