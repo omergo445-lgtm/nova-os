@@ -1,7 +1,7 @@
 # Maintainer: NOVA OS Team
 pkgname=nova-de
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Zero-GTK Native Liquid Glass Wayland Desktop Environment & Apps (C++20 + QtQuick 6)"
 arch=('x86_64')
 url="https://github.com/omergo445-lgtm/nova-os"
@@ -52,6 +52,20 @@ build() {
 check() {
   QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
     ctest --test-dir "$srcdir/build" --output-on-failure
+
+  # Verify relocated installed binaries load embedded QML modules outside the build directory
+  DESTDIR="$srcdir/stage-check" cmake --install "$srcdir/build"
+  (
+    cd /tmp
+    for app in nova-shell nova-files nova-welcome nova-store nova-ext-studio nova-settings nova-photos nova-player nova-capture; do
+      HOME="$srcdir/stage-home" \
+      NOVA_DATA_DIR="$srcdir/stage-check/usr/share/nova-de" \
+      QT_QPA_PLATFORM=offscreen \
+      QT_QUICK_BACKEND=software \
+      NOVA_SMOKE=1 \
+        "$srcdir/stage-check/usr/bin/$app"
+    done
+  )
 }
 
 package() {

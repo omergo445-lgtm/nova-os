@@ -20,7 +20,6 @@ function(nova_add_app)
         QML_FILES ${A_QML_FILES}
         SOURCES ${A_SOURCES}
         RESOURCES ${A_RESOURCES}
-        NO_RESOURCE_TARGET_PATH
     )
     target_include_directories(${A_NAME} PRIVATE "${CMAKE_SOURCE_DIR}/libs/novacore")
     target_link_libraries(${A_NAME} PRIVATE

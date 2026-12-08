@@ -16,7 +16,6 @@ qt_add_qml_module(nova-shell
         Spotlight.qml
         NotificationDrawer.qml
         LockOverlay.qml
-    NO_RESOURCE_TARGET_PATH
 )
 
 target_include_directories(nova-shell PRIVATE "${CMAKE_SOURCE_DIR}/libs/novacore")
