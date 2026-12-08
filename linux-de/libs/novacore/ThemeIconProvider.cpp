@@ -1,7 +1,6 @@
 #include "ThemeIconProvider.h"
 #include <QColor>
 #include <QFile>
-#include <QFont>
 #include <QIcon>
 #include <QPainter>
 #include <QPixmap>
@@ -37,7 +36,6 @@ QPixmap ThemeIconProvider::requestPixmap(const QString &id, QSize *size, const Q
     } else if (!id.isEmpty()) {
         icon = QIcon::fromTheme(id);
         if (icon.isNull() && id.contains('.')) {
-            // Reverse-DNS desktop IDs like com.mitchellh.ghostty or dev.zed.Zed -> try short basename too
             const QString shortName = id.section('.', -1).toLower();
             icon = QIcon::fromTheme(shortName);
         }
@@ -53,15 +51,11 @@ QPixmap ThemeIconProvider::requestPixmap(const QString &id, QSize *size, const Q
         p.setRenderHint(QPainter::Antialiasing, true);
         p.setPen(Qt::NoPen);
         p.setBrush(QColor(78, 138, 255, 210));
-        const int pad = qMax(2, px / 10);
+        const int pad = qMax(2, px / 8);
         p.drawRoundedRect(QRect(pad, pad, px - pad * 2, px - pad * 2), px * 0.22, px * 0.22);
-        p.setPen(Qt::white);
-        QFont f;
-        f.setPixelSize(qMax(10, int(px * 0.44)));
-        f.setBold(true);
-        p.setFont(f);
-        const QString glyph = id.isEmpty() ? QStringLiteral("N") : id.section('.', -1).left(1).toUpper();
-        p.drawText(pm.rect(), Qt::AlignCenter, glyph);
+        p.setBrush(QColor(255, 255, 255, 190));
+        const int inner = qMax(4, px / 3);
+        p.drawRoundedRect(QRect((px - inner) / 2, (px - inner) / 2, inner, inner), inner * 0.3, inner * 0.3);
     }
     if (size) *size = pm.size();
     return pm;
