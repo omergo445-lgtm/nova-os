@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Setup Assistant
+Comment=Welcome to NOVA Desktop and initial setup
+Exec=nova-welcome
+Icon=desktop
+Terminal=false
+Type=Application
+Categories=System;Utility;
+StartupNotify=true

@@ -1,0 +1,3 @@
+#!/bin/sh
+export PYTHONPATH="/usr/share/nova-desktop/apps${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 /usr/share/nova-desktop/apps/nova-store/main.py "$@"

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+GenericName=Screen Capture
+Comment=Capture screenshots and screen recordings on Wayland
+Exec=nova-capture
+Icon=applets-screenshooter
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Screenshot;Screen Recording;Capture;Grim;Slurp;
+StartupNotify=true
+StartupWMClass=org.novaos.Capture

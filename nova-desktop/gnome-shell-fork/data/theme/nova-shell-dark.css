@@ -1,0 +1,331 @@
+/* NOVA OS — macOS 27 Tahoe Liquid Glass (Dark Palette)
+ * Tokens synced with @figma-designer (#32):
+ *   surfaceBase: 30,30,34 | surfaceElevated: 44,44,48
+ *   accent: #0A84FF | borderSubtle: rgba(255,255,255,0.13) | borderStrong: rgba(255,255,255,0.22)
+ *   windowRadius: 14px | popoverRadius: 12px | panelRadius: 18px | pillRadius: 999px
+ */
+
+stage {
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* ── 28px Translucent Liquid Glass Top Menu Bar ── */
+#panel {
+  height: 28px;
+  background-color: rgba(30, 30, 34, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+#panel.overview {
+  background-color: rgba(20, 20, 24, 0.56);
+}
+
+#panel .panel-button {
+  color: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+  padding: 0 9px;
+  margin: 2px 1px;
+  transition-duration: 120ms;
+}
+
+#panel .panel-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  background-color: rgba(255, 255, 255, 0.20);
+}
+
+.nova-apple-menu-btn {
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+.nova-app-menu-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.nova-menubar-item-label {
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.nova-clock-label {
+  font-weight: 500;
+  font-size: 13px;
+  font-feature-settings: "tnum";
+}
+
+.nova-battery-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  margin-right: 4px;
+  font-feature-settings: "tnum";
+}
+
+/* ── Liquid Glass Popover Menus ── */
+.popup-menu-boxpointer,
+.candidate-popup-boxpointer {
+  -arrow-border-radius: 12px;
+  -arrow-background-color: rgba(30, 30, 34, 0.86);
+  -arrow-border-width: 1px;
+  -arrow-border-color: rgba(255, 255, 255, 0.22);
+  -arrow-base: 0px;
+  -arrow-rise: 0px;
+  -boxpointer-gap: 6px;
+}
+
+.popup-menu {
+  min-width: 210px;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.popup-menu-content {
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56);
+}
+
+.popup-menu-item {
+  padding: 6px 10px;
+  border-radius: 7px;
+  spacing: 8px;
+  font-size: 13px;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:focus,
+.popup-menu-item.selected {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  height: 1px;
+  margin: 4px 8px;
+  background-color: rgba(255, 255, 255, 0.13);
+}
+
+/* ── Centered Floating macOS 27 Dock ── */
+.nova-dock-wrapper {
+  padding-bottom: 8px;
+}
+
+.nova-dock-container {
+  background-color: rgba(30, 30, 34, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 6px 10px;
+  spacing: 6px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+.nova-dock-item {
+  padding: 2px;
+  border-radius: 12px;
+  transition-duration: 120ms;
+}
+
+.nova-dock-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nova-dock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.85);
+  margin-top: 3px;
+}
+
+.nova-dock-dot-hidden {
+  width: 5px;
+  height: 5px;
+  background-color: transparent;
+  margin-top: 3px;
+}
+
+.nova-dock-separator {
+  width: 1px;
+  height: 36px;
+  margin: 6px 4px;
+  background-color: rgba(255, 255, 255, 0.20);
+}
+
+.nova-dock-tooltip {
+  background-color: rgba(30, 30, 34, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* ── macOS 27 Control Center Popover (320px wide, 20px outer, 14px modules) ── */
+.nova-control-center {
+  width: 320px;
+  background-color: rgba(30, 30, 34, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 14px;
+  spacing: 10px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56);
+}
+
+.nova-cc-card {
+  background-color: rgba(44, 44, 48, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  padding: 10px 12px;
+  spacing: 8px;
+}
+
+.nova-cc-tile {
+  border-radius: 10px;
+  padding: 6px 8px;
+  spacing: 8px;
+  transition-duration: 150ms;
+}
+
+.nova-cc-tile:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nova-cc-icon-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nova-cc-icon-circle-active {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.nova-cc-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.nova-cc-subtitle {
+  font-size: 11px;
+  color: rgba(235, 235, 245, 0.68);
+}
+
+.nova-cc-slider {
+  height: 18px;
+  -barlevel-height: 6px;
+  -barlevel-background-color: rgba(255, 255, 255, 0.18);
+  -barlevel-active-background-color: #FFFFFF;
+  -barlevel-border-width: 0px;
+  -slider-handle-radius: 8px;
+}
+
+.nova-cc-pill-btn {
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nova-cc-pill-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.nova-cc-pill-btn:checked {
+  background-color: #0A84FF;
+  border-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+/* ── Spotlight Search Overlay (Super+Space) ── */
+.nova-spotlight-backdrop {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.nova-spotlight {
+  width: 640px;
+  background-color: rgba(30, 30, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 12px 14px;
+  spacing: 8px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
+}
+
+.nova-spotlight-entry {
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.96);
+  caret-color: #0A84FF;
+  selection-background-color: rgba(10, 132, 255, 0.45);
+  padding: 4px 6px;
+}
+
+.nova-spotlight-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.13);
+  margin: 4px 0;
+}
+
+.nova-spotlight-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  spacing: 12px;
+}
+
+.nova-spotlight-row:hover,
+.nova-spotlight-row-selected {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.nova-spotlight-row-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.nova-spotlight-row-sub {
+  font-size: 11.5px;
+  color: rgba(235, 235, 245, 0.68);
+}
+
+/* ── OSD & Modals ── */
+.osd-window {
+  background-color: rgba(30, 30, 34, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.56);
+}
+
+.modal-dialog {
+  background-color: rgba(30, 30, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
+}

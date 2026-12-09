@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Photos
+GenericName=Photo Library
+Comment=View and organize photos and videos
+Exec=nova-photos %F
+Icon=multimedia-photo-viewer
+Terminal=false
+Categories=Graphics;Viewer;Photography;GTK;
+MimeType=image/jpeg;image/png;image/webp;image/gif;image/bmp;image/tiff;image/avif;
+Keywords=Photos;Images;Gallery;Pictures;
+StartupNotify=true
+StartupWMClass=org.novaos.Photos

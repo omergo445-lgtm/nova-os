@@ -1,0 +1,102 @@
+/* NOVA OS — macOS 27 Tahoe Liquid Glass (Light Palette)
+ * Tokens synced with @figma-designer (#32):
+ *   surfaceBase: 246,246,249 | surfaceElevated: 255,255,255
+ *   inkPrimary: #1D1D1F | accent: #007AFF | borderSubtle: rgba(0,0,0,0.10)
+ */
+@import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");
+
+stage {
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  color: #1D1D1F;
+}
+
+#panel {
+  height: 28px;
+  background-color: rgba(246, 246, 249, 0.78);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.08);
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1D1D1F;
+}
+
+#panel .panel-button {
+  color: #1D1D1F;
+  border-radius: 6px;
+  padding: 0 9px;
+  margin: 2px 1px;
+}
+
+#panel .panel-button:hover {
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.nova-dock-container {
+  background-color: rgba(246, 246, 249, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  padding: 6px 10px;
+  spacing: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.nova-dock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(29, 29, 31, 0.85);
+  margin-top: 3px;
+}
+
+.nova-dock-separator {
+  width: 1px;
+  height: 36px;
+  margin: 6px 4px;
+  background-color: rgba(0, 0, 0, 0.14);
+}
+
+.nova-control-center {
+  width: 320px;
+  background-color: rgba(246, 246, 249, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  padding: 14px;
+  spacing: 10px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.20);
+}
+
+.nova-cc-card {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 10px 12px;
+  spacing: 8px;
+}
+
+.nova-cc-icon-circle-active {
+  background-color: #007AFF;
+  color: #FFFFFF;
+}
+
+.nova-cc-title { color: #1D1D1F; }
+.nova-cc-subtitle { color: rgba(60, 60, 67, 0.72); }
+
+.nova-spotlight {
+  width: 640px;
+  background-color: rgba(246, 246, 249, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.24);
+}
+
+.nova-spotlight-entry { color: #1D1D1F; caret-color: #007AFF; }
+.nova-spotlight-row-title { color: #1D1D1F; }
+.nova-spotlight-row-sub { color: rgba(60, 60, 67, 0.72); }

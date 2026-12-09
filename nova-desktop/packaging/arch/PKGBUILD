@@ -1,0 +1,160 @@
+# Maintainer: NOVA OS Team
+pkgname=nova-desktop
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="macOS 27 Liquid Glass Desktop Environment (Standalone GNOME Shell Fork + GTK4/Libadwaita Apps + Hatter Blue Icons)"
+arch=('any')
+url="https://github.com/omergo445-lgtm/nova-os"
+license=('MIT')
+depends=(
+  # Standalone GNOME Shell Fork & Session
+  'gnome-shell'
+  'mutter'
+  'gnome-session'
+  'gjs'
+  'glib2'
+  'networkmanager'
+  'bluez'
+  'bluez-utils'
+  'upower'
+  'pipewire'
+  'wireplumber'
+  'xdg-desktop-portal-gnome'
+  # GTK4 / Libadwaita Python Apps (core + media)
+  'python'
+  'python-gobject'
+  'gtk4'
+  'libadwaita'
+  'gsettings-desktop-schemas'
+  'pacman'
+  'flatpak'
+  'gstreamer'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'grim'
+  'slurp'
+  'wf-recorder'
+  'wl-clipboard'
+  # Icon & Font Support
+  'gtk-update-icon-cache'
+  'hicolor-icon-theme'
+  'inter-font'
+)
+optdepends=(
+  'yay: AUR package installation in Nova Store'
+  'paru: Alternative AUR helper for Nova Store'
+  'ghostty: Default GPU terminal pre-themed in NOVA Liquid Glass'
+  'zed: Pure Rust GPU code editor'
+  'polkit-gnome: Polkit authentication agent'
+)
+makedepends=('meson' 'ninja' 'git' 'desktop-file-utils')
+source=("hatter::git+https://github.com/Mibea/Hatter.git")
+sha256sums=('SKIP')
+
+build() {
+  local src_dir="${NOVA_SRC_DIR:-$startdir/../..}"
+  meson setup "$srcdir/build-shell" "$src_dir/gnome-shell-fork" \
+    --prefix=/usr \
+    --buildtype=release
+  meson compile -C "$srcdir/build-shell"
+}
+
+check() {
+  local src_dir="${NOVA_SRC_DIR:-$startdir/../..}"
+
+  # Syntax-check all Python GTK4/Libadwaita apps and shared modules
+  find "$src_dir/apps" -type f -name '*.py' -print0 | xargs -0 python3 -m py_compile
+
+  # Validate application .desktop entries (wayland-sessions .desktop files use DesktopNames= which desktop-file-validate rejects)
+  if [[ -d "$src_dir/data/applications" ]]; then
+    for df in "$src_dir/data/applications/"*.desktop; do
+      [[ -f "$df" ]] && desktop-file-validate "$df"
+    done
+  fi
+
+  # Run meson tests if defined by gnome-shell-fork
+  if meson introspect --tests "$srcdir/build-shell" | grep -q '"name"'; then
+    meson test -C "$srcdir/build-shell" --no-rebuild
+  fi
+}
+
+package() {
+  local src_dir="${NOVA_SRC_DIR:-$startdir/../..}"
+
+  # 1. Install standalone forked GNOME Shell session, modes, JS/UI, and Liquid Glass theme
+  DESTDIR="$pkgdir" meson install -C "$srcdir/build-shell"
+
+  # Fallback session files if not already installed by meson
+  if [[ -f "$src_dir/session/nova-desktop.desktop" && ! -f "$pkgdir/usr/share/wayland-sessions/nova-desktop.desktop" ]]; then
+    install -Dm644 "$src_dir/session/nova-desktop.desktop" \
+      "$pkgdir/usr/share/wayland-sessions/nova-desktop.desktop"
+  fi
+  if [[ -f "$src_dir/session/nova-desktop-session" && ! -f "$pkgdir/usr/bin/nova-desktop-session" ]]; then
+    install -Dm755 "$src_dir/session/nova-desktop-session" \
+      "$pkgdir/usr/bin/nova-desktop-session"
+  fi
+  if [[ -f "$src_dir/session/nova-desktop.session" && ! -f "$pkgdir/usr/share/gnome-session/sessions/nova-desktop.session" ]]; then
+    install -Dm644 "$src_dir/session/nova-desktop.session" \
+      "$pkgdir/usr/share/gnome-session/sessions/nova-desktop.session"
+  fi
+
+  # 2. Install GTK4/Libadwaita Python apps & shared Liquid Glass common/ library
+  install -dm755 "$pkgdir/usr/share/nova-desktop/apps"
+  cp -r "$src_dir/apps/." "$pkgdir/usr/share/nova-desktop/apps/"
+  find "$pkgdir/usr/share/nova-desktop/apps" -type d -name '__pycache__' -exec rm -rf {} +
+  find "$pkgdir/usr/share/nova-desktop/apps" -type f -name '*.pyc' -delete
+
+  # Create /usr/bin/nova-* launcher wrappers
+  install -dm755 "$pkgdir/usr/bin"
+  for app in nova-files nova-settings nova-store nova-welcome nova-photos nova-player nova-capture; do
+    cat > "$pkgdir/usr/bin/$app" <<EOF
+#!/usr/bin/env sh
+export PYTHONPATH="/usr/share/nova-desktop/apps\${PYTHONPATH:+:\$PYTHONPATH}"
+exec python3 "/usr/share/nova-desktop/apps/${app}/main.py" "\$@"
+EOF
+    chmod 755 "$pkgdir/usr/bin/$app"
+  done
+
+  # Install .desktop launchers
+  if [[ -d "$src_dir/data/applications" ]]; then
+    install -dm755 "$pkgdir/usr/share/applications"
+    for df in "$src_dir/data/applications/"*.desktop; do
+      [[ -f "$df" ]] && install -Dm644 "$df" "$pkgdir/usr/share/applications/$(basename "$df")"
+    done
+  fi
+
+  # 3. Bundle Hatter Blue (Hatter-blue) icon theme from https://github.com/Mibea/Hatter
+  local hatter_src="$srcdir/hatter"
+  install -dm755 "$pkgdir/usr/share/icons"
+  if [[ -d "$hatter_src/Hatter-blue" ]]; then
+    cp -r "$hatter_src/Hatter-blue" "$pkgdir/usr/share/icons/Hatter-blue"
+  elif [[ -d "$hatter_src/icons/Hatter-blue" ]]; then
+    cp -r "$hatter_src/icons/Hatter-blue" "$pkgdir/usr/share/icons/Hatter-blue"
+  elif [[ -f "$hatter_src/install.sh" ]]; then
+    bash "$hatter_src/install.sh" -d "$pkgdir/usr/share/icons" -t blue || \
+      bash "$hatter_src/install.sh" -d "$pkgdir/usr/share/icons" || true
+  fi
+  if [[ ! -d "$pkgdir/usr/share/icons/Hatter-blue" ]]; then
+    if [[ -d "$pkgdir/usr/share/icons/Hatter-Blue" ]]; then
+      mv "$pkgdir/usr/share/icons/Hatter-Blue" "$pkgdir/usr/share/icons/Hatter-blue"
+    elif [[ -d "$pkgdir/usr/share/icons/Hatter" ]]; then
+      cp -r "$pkgdir/usr/share/icons/Hatter" "$pkgdir/usr/share/icons/Hatter-blue"
+    fi
+  fi
+  if [[ -d "$pkgdir/usr/share/icons/Hatter-blue" ]]; then
+    find "$pkgdir/usr/share/icons/Hatter-blue" -name '.git' -exec rm -rf {} +
+    gtk-update-icon-cache -q -t -f "$pkgdir/usr/share/icons/Hatter-blue" || true
+  fi
+
+  # 4. Bundle curated macOS wallpapers
+  local wp_src=""
+  if [[ -d "$src_dir/data/wallpapers" ]]; then
+    wp_src="$src_dir/data/wallpapers"
+  elif [[ -d "$src_dir/../linux-de/data/wallpapers" ]]; then
+    wp_src="$src_dir/../linux-de/data/wallpapers"
+  fi
+  if [[ -n "$wp_src" ]]; then
+    install -dm755 "$pkgdir/usr/share/backgrounds/nova-desktop"
+    cp -r "$wp_src/." "$pkgdir/usr/share/backgrounds/nova-desktop/"
+  fi
+}

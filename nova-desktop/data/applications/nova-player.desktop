@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+GenericName=Media Player
+Comment=Listen to music and play videos with MPRIS2 integration
+Exec=nova-player %F
+Icon=multimedia-video-player
+Terminal=false
+Categories=AudioVideo;Audio;Video;Player;GTK;
+MimeType=audio/mpeg;audio/flac;audio/ogg;audio/mp4;audio/aac;audio/wav;video/mp4;video/webm;video/x-matroska;
+Keywords=Music;Player;Audio;Video;MPRIS;
+StartupNotify=true
+StartupWMClass=org.novaos.Player

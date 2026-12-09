@@ -1,0 +1,22 @@
+{
+    "parentMode": "user",
+    "stylesheetName": "nova-shell.css",
+    "colorScheme": "prefer-dark",
+    "hasOverview": true,
+    "showWelcomeDialog": false,
+    "allowSettings": true,
+    "allowScreencast": true,
+    "panel": {
+        "left": ["novaAppleMenu", "novaAppMenu"],
+        "center": [],
+        "right": [
+            "novaSpotlight",
+            "novaWifi",
+            "novaBluetooth",
+            "novaVolume",
+            "novaBattery",
+            "novaControlCenter",
+            "novaClock"
+        ]
+    }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.nova.desktop.keybindings" path="/org/nova/desktop/keybindings/">
+    <key name="toggle-spotlight" type="as">
+      <default>['&lt;Super&gt;space']</default>
+      <summary>Toggle NOVA Spotlight Search</summary>
+    </key>
+    <key name="toggle-control-center" type="as">
+      <default>['&lt;Super&gt;c']</default>
+      <summary>Toggle NOVA Control Center</summary>
+    </key>
+  </schema>
+  <schema id="org.nova.desktop.shell" path="/org/nova/desktop/shell/">
+    <key name="glass-variant" type="s">
+      <default>'clear'</default>
+      <summary>Liquid Glass variant (clear or tinted)</summary>
+    </key>
+    <key name="theme-mode" type="s">
+      <default>'dark'</default>
+      <summary>Theme mode (light, dark, or midnight)</summary>
+    </key>
+    <key name="dock-magnification" type="b">
+      <default>true</default>
+      <summary>Enable macOS Dock icon magnification</summary>
+    </key>
+    <key name="dock-autohide" type="b">
+      <default>false</default>
+      <summary>Automatically hide and show the Dock</summary>
+    </key>
+  </schema>
+</schemalist>

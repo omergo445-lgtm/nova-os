@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=NOVA OS Desktop (macOS 27 Liquid Glass)
+Comment=Standalone GNOME Shell fork with macOS 27 Tahoe Liquid Glass experience
+Exec=/usr/bin/nova-desktop-session
+TryExec=/usr/bin/nova-desktop-session
+Type=Application
+DesktopNames=NOVA:GNOME
+X-GDM-SessionRegisters=true
+X-GDM-CanRunHeadless=true

@@ -1,10 +1,10 @@
-name: Build NOVA DE Arch Linux Repository
+name: Build NOVA Desktop Arch Linux Repository
 
 on:
   push:
     branches: [main]
     paths:
-      - 'linux-de/**'
+      - 'nova-desktop/**'
       - '.github/workflows/build-arch-repo.yml'
   workflow_dispatch:
 
@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   arch-cloud-build:
-    name: Compile & Publish Prebuilt Arch (.pkg.tar.zst) Repo
+    name: Build & Publish Prebuilt Arch (.pkg.tar.zst) Repo
     runs-on: ubuntu-latest
     container:
       image: archlinux:latest
@@ -22,28 +22,31 @@ jobs:
       - name: Initialize Arch Build Environment & Dependencies
         run: |
           pacman -Syu --noconfirm \
-            base-devel git cmake ninja sudo github-cli \
-            qt6-base qt6-declarative qt6-multimedia qt6-svg qt6-shadertools \
-            layer-shell-qt pam libarchive
+            base-devel git meson ninja sudo github-cli desktop-file-utils \
+            python python-gobject gtk4 libadwaita gsettings-desktop-schemas \
+            gstreamer gst-plugins-base gst-plugins-good \
+            grim slurp wf-recorder wl-clipboard \
+            gnome-shell mutter gnome-session gjs glib2 \
+            gtk-update-icon-cache hicolor-icon-theme
           useradd -m -G wheel builder
           echo "%wheel ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
       - name: Checkout NOVA OS Repository
         uses: actions/checkout@v4
 
-      - name: Build Precompiled Arch Package & Run Offscreen QtTests (makepkg)
+      - name: Build Arch Package & Run Checks (makepkg)
         run: |
           chown -R builder:builder "$GITHUB_WORKSPACE"
           su - builder -c "
-            export NOVA_SRC_DIR='$GITHUB_WORKSPACE/linux-de'
-            cd '$GITHUB_WORKSPACE/linux-de/packaging/arch'
+            export NOVA_SRC_DIR='$GITHUB_WORKSPACE/nova-desktop'
+            cd '$GITHUB_WORKSPACE/nova-desktop/packaging/arch'
             makepkg --noconfirm --nodeps --check
           "
 
       - name: Index Pacman Repository Database (nova-os.db.tar.gz)
         run: |
           mkdir -p "$GITHUB_WORKSPACE/repo-out"
-          cp "$GITHUB_WORKSPACE/linux-de/packaging/arch/"*.pkg.tar.zst "$GITHUB_WORKSPACE/repo-out/"
+          cp "$GITHUB_WORKSPACE/nova-desktop/packaging/arch/"*.pkg.tar.zst "$GITHUB_WORKSPACE/repo-out/"
           rm -f "$GITHUB_WORKSPACE/repo-out/"*-debug-*.pkg.tar.zst
           cd "$GITHUB_WORKSPACE/repo-out"
           repo-add nova-os.db.tar.gz ./*.pkg.tar.zst
@@ -56,7 +59,7 @@ jobs:
       - name: Upload Artifacts to GitHub Actions Run
         uses: actions/upload-artifact@v4
         with:
-          name: nova-de-arch-repo
+          name: nova-desktop-arch-repo
           path: repo-out/*
 
       - name: Publish Custom Pacman Repo to GitHub Release (latest-repo)
@@ -69,8 +72,8 @@ jobs:
             gh release create latest-repo \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
-              --title "NOVA DE Prebuilt Arch Linux Repository" \
-              --notes "Automated Cloud CI Arch Linux binary repository for NOVA DE. Install with scripts/install-nova-de.sh." \
+              --title "NOVA Desktop Prebuilt Arch Linux Repository" \
+              --notes "Automated Cloud CI Arch Linux binary repository for NOVA Desktop. Install with nova-desktop/scripts/install-nova-desktop.sh." \
               --prerelease=false
           fi
           gh release upload latest-repo repo-out/* --repo "${{ github.repository }}" --clobber
