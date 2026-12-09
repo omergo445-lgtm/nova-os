@@ -2,15 +2,15 @@ import Gio from 'gi://Gio';
 
 /**
  * Ensures macOS 27 traffic-light window controls (top-left close,minimize,maximize)
- * and Hatter-blue default icon theme are applied in the NOVA Desktop session.
+ * and Hatter-Blue default icon theme are applied in the NOVA Desktop session.
  */
 export function applyNovaDesktopDefaults() {
     try {
         const iface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-        if (iface.get_string('icon-theme') !== 'Hatter-blue')
-            iface.set_string('icon-theme', 'Hatter-blue');
+        if (iface.get_string('icon-theme') !== 'Hatter-Blue')
+            iface.set_string('icon-theme', 'Hatter-Blue');
     } catch (e) {
-        console.warn(`NOVA: failed to set Hatter-blue icon theme: ${e.message}`);
+        console.warn(`NOVA: failed to set Hatter-Blue icon theme: ${e.message}`);
     }
 
     try {

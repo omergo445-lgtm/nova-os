@@ -249,7 +249,7 @@ class SettingsWindow(Adw.ApplicationWindow):
         row_hatter = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         hatter_lbl = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2, hexpand=True)
         hatter_lbl.append(Gtk.Label(label="Hatter Blue Icon Theme", xalign=0.0))
-        hatter_lbl.append(Gtk.Label(label="Use macOS-style Hatter-blue squircle icons", xalign=0.0, css_classes=["nova-caption"]))
+        hatter_lbl.append(Gtk.Label(label="Use macOS-style Hatter-Blue squircle icons", xalign=0.0, css_classes=["nova-caption"]))
         hatter_sw = Gtk.Switch(valign=Gtk.Align.CENTER)
         hatter_sw.set_active(bool(self._prefs.get("hatter_blue", True)))
         hatter_sw.connect("notify::active", self._on_hatter_toggle)
@@ -490,7 +490,7 @@ class SettingsWindow(Adw.ApplicationWindow):
             f"Kernel: {platform.system()} {platform.release()} ({platform.machine()})",
             f"GTK4 / Libadwaita: {Gtk.get_major_version()}.{Gtk.get_minor_version()} / {Adw.get_major_version()}.{Adw.get_minor_version()}",
             "Desktop Shell: NOVA GNOME Shell Fork (Liquid Glass)",
-            "Icon Theme: Hatter-blue",
+            "Icon Theme: Hatter-Blue",
         ]
         for line in info_lines:
             l = Gtk.Label(label=line, xalign=0.0)
@@ -518,7 +518,7 @@ class SettingsWindow(Adw.ApplicationWindow):
         self._set_pref("hatter_blue", enabled)
         try:
             g = Gio.Settings.new("org.gnome.desktop.interface")
-            g.set_string("icon-theme", "Hatter-blue" if enabled else "Adwaita")
+            g.set_string("icon-theme", "Hatter-Blue" if enabled else "Adwaita")
         except Exception:
             pass
         configure_icon_theme()

@@ -22,12 +22,12 @@ else
     export G_RESOURCE_OVERLAYS="${OVERLAYS}"
 fi
 
-# Ensure NOVA Python apps and Hatter-blue icon theme are discoverable
+# Ensure NOVA Python apps and Hatter-Blue icon theme are discoverable
 export PYTHONPATH="${NOVA_APPS_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
 
 # Apply NOVA macOS 27 defaults cleanly without altering stock GNOME until NOVA runs
 if command -v gsettings >/dev/null 2>&1; then
-    gsettings set org.gnome.desktop.interface icon-theme 'Hatter-blue' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface icon-theme 'Hatter-Blue' 2>/dev/null || true
     gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:' 2>/dev/null || true
     # Free Super+Space for Spotlight Search
     gsettings set org.gnome.desktop.wm.keybindings switch-input-source "[]" 2>/dev/null || true

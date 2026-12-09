@@ -260,7 +260,7 @@ class WelcomeWindow(Adw.ApplicationWindow):
     def _on_hatter_switch(self, sw: Gtk.Switch, _pspec: object) -> None:
         try:
             g = Gio.Settings.new("org.gnome.desktop.interface")
-            g.set_string("icon-theme", "Hatter-blue" if sw.get_active() else "Adwaita")
+            g.set_string("icon-theme", "Hatter-Blue" if sw.get_active() else "Adwaita")
         except Exception:
             pass
         configure_icon_theme()

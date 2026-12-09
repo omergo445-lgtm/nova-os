@@ -69,7 +69,7 @@ def set_color_scheme(mode: str) -> None:
 
 
 def configure_icon_theme(display: Optional[Gdk.Display] = None) -> None:
-    """Prefer Hatter-blue icon theme when available."""
+    """Prefer Hatter-Blue icon theme when available."""
     disp = display or Gdk.Display.get_default()
     if disp is None:
         return
@@ -80,8 +80,8 @@ def configure_icon_theme(display: Optional[Gdk.Display] = None) -> None:
             str(Path.home() / ".local/share/icons"),
             str(Path.home() / ".icons"),
         ):
-            if Path(search_dir, "Hatter-blue").exists():
-                icon_theme.set_theme_name("Hatter-blue")
+            if Path(search_dir, "Hatter-Blue").exists():
+                icon_theme.set_theme_name("Hatter-Blue")
                 return
     except Exception:
         pass

@@ -1,7 +1,7 @@
 # Maintainer: NOVA OS Team
 pkgname=nova-desktop
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="macOS 27 Liquid Glass Desktop Environment (Standalone GNOME Shell Fork + GTK4/Libadwaita Apps + Hatter Blue Icons)"
 arch=('any')
 url="https://github.com/omergo445-lgtm/nova-os"
@@ -123,25 +123,25 @@ EOF
     done
   fi
 
-  # 3. Bundle Hatter Blue (Hatter-blue) icon theme from https://github.com/Mibea/Hatter
+  # 3. Bundle Hatter Blue (Hatter-Blue) icon theme from https://github.com/Mibea/Hatter
   local hatter_src="$srcdir/hatter"
   install -dm755 "$pkgdir/usr/share/icons"
   if [[ -x "$hatter_src/build.sh" ]]; then
     "$hatter_src/build.sh" --dest "$pkgdir/usr/share/icons" --whitespace=ignore Hatter colours
   fi
-  if [[ ! -d "$pkgdir/usr/share/icons/Hatter-blue" ]]; then
-    echo "ERROR: Hatter-blue icon theme was not generated in $pkgdir/usr/share/icons" >&2
+  if [[ ! -d "$pkgdir/usr/share/icons/Hatter-Blue" ]]; then
+    echo "ERROR: Hatter-Blue icon theme was not generated in $pkgdir/usr/share/icons" >&2
     ls -la "$pkgdir/usr/share/icons" >&2
     exit 1
   fi
-  # Keep Hatter (base inherited theme) + Hatter-blue; drop other unused color variants to keep package lean
+  # Keep Hatter (base inherited theme) + Hatter-Blue; drop other unused color variants to keep package lean
   for d in "$pkgdir/usr/share/icons/"*; do
     case "$(basename "$d")" in
-      Hatter|Hatter-blue) ;;
+      Hatter|Hatter-Blue) ;;
       *) rm -rf "$d" ;;
     esac
   done
-  for theme_dir in "$pkgdir/usr/share/icons/Hatter" "$pkgdir/usr/share/icons/Hatter-blue"; do
+  for theme_dir in "$pkgdir/usr/share/icons/Hatter" "$pkgdir/usr/share/icons/Hatter-Blue"; do
     if [[ -d "$theme_dir" ]]; then
       find "$theme_dir" -name '.git' -exec rm -rf {} +
       gtk-update-icon-cache -q -t -f "$theme_dir" || true
